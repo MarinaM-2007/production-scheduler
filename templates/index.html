@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Планировщик производства</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link href="https://unpkg.com/vis-timeline/styles/vis-timeline-graph2d.min.css" rel="stylesheet">
+  <script src="https://unpkg.com/vis-timeline/standalone/umd/vis-timeline-graph2d.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Планировщик производства</h1>
+    <nav>
+      <button class="tab-btn active" data-tab="tab-resources">Ресурсы</button>
+      <button class="tab-btn" data-tab="tab-orders">Заказы</button>
+      <button class="tab-btn" data-tab="tab-products">Техпроцессы</button>
+      <button class="tab-btn" data-tab="tab-schedule">Планирование</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-resources" class="tab active">
+      <h2>Ресурсы</h2>
+      <form id="form-resource">
+        <input type="text" id="res-name" placeholder="Название" required>
+        <select id="res-type">
+          <option value="machine">Станок</option>
+          <option value="worker">Сотрудник</option>
+        </select>
+        <button type="submit">Добавить</button>
+      </form>
+      <table>
+        <thead><tr><th>ID</th><th>Имя</th><th>Тип</th><th></th></tr></thead>
+        <tbody id="resources-body"></tbody>
+      </table>
+    </section>
+
+    <section id="tab-orders" class="tab">
+      <h2>Заказы</h2>
+      <form id="form-order">
+        <label>Старт: <input type="datetime-local" id="ord-start" required></label>
+        <label>Дедлайн: <input type="datetime-local" id="ord-deadline" required></label>
+        <label>Штраф: <input type="number" id="ord-fine" min="0" value="5000" required></label>
+        <label>Вес: <input type="number" id="ord-weight" min="1" max="5" value="1" required></label>
+        <label>Изделие: <select id="ord-tp" required></select></label>
+        <button type="submit">Добавить заказ</button>
+      </form>
+
+      <div class="import-block">
+        <label>Импорт CSV: <input type="file" id="csv-file" accept=".csv"></label>
+        <button id="btn-import">Импортировать</button>
+        <span id="import-result"></span>
+      </div>
+
+      <table>
+        <thead><tr><th>ID</th><th>Старт</th><th>Дедлайн</th><th>Штраф</th><th>Вес</th><th>ТП</th><th></th></tr></thead>
+        <tbody id="orders-body"></tbody>
+      </table>
+    </section>
+
+    <section id="tab-products" class="tab">
+      <h2>Техпроцессы</h2>
+      <form id="form-product">
+        <input type="text" id="prod-name" placeholder="Название изделия" required>
+        <textarea id="prod-ops" placeholder="Операции, по одной на строку:&#10;Токарная:2&#10;Фрезерная:3" required></textarea>
+        <button type="submit">Добавить техпроцесс</button>
+      </form>
+      <table>
+        <thead><tr><th>ID</th><th>Название</th><th>Операции</th><th></th></tr></thead>
+        <tbody id="products-body"></tbody>
+      </table>
+    </section>
+
+    <section id="tab-schedule" class="tab">
+      <h2>Планирование</h2>
+      <form id="form-run">
+        <label>Правило:
+          <select id="run-rule">
+            <option>FIFO</option><option>EDD</option><option>SPT</option>
+            <option>LPT</option><option selected>WSPT</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="run-use-sa"> Использовать имитацию отжига</label>
+        <label>Итераций SA: <input type="number" id="run-iter" value="500"></label>
+        <label>Лимит времени, с: <input type="number" id="run-time" value="10"></label>
+        <button type="submit" id="btn-run">Рассчитать</button>
+        <span id="run-status"></span>
+      </form>
+
+      <div id="stats-block" class="stats"></div>
+
+      <h3>Временная шкала</h3>
+      <div id="timeline" style="height: 300px; border: 1px solid #ccc;"></div>
+
+      <h3>Расписание</h3>
+      <button id="btn-export">Скачать CSV</button>
+      <table>
+        <thead>
+          <tr>
+            <th class="sortable" data-sort="order_id">Заказ</th>
+            <th class="sortable" data-sort="operation_id">Операция</th>
+            <th class="sortable" data-sort="worker_id">Сотрудник</th>
+            <th class="sortable" data-sort="machine_id">Станок</th>
+            <th class="sortable" data-sort="start_time">Начало</th>
+            <th class="sortable" data-sort="end_time">Окончание</th>
+          </tr>
+        </thead>
+        <tbody id="schedule-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

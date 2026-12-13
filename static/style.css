@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; margin: 0; background: #f7f8fa; color: #222; }
+header { background: #2d3e50; color: #fff; padding: 12px 20px; }
+header h1 { margin: 0 0 10px; font-size: 20px; }
+nav .tab-btn { background: transparent; color: #cdd6e0; border: 1px solid #4d5e70;
+  padding: 6px 12px; margin-right: 6px; border-radius: 4px; cursor: pointer; }
+nav .tab-btn.active { background: #4d5e70; color: #fff; }
+
+main { padding: 20px; max-width: 1100px; margin: 0 auto; }
+.tab { display: none; }
+.tab.active { display: block; }
+
+form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+form input, form select, form textarea { padding: 5px 8px; border: 1px solid #ccc; border-radius: 4px; }
+form textarea { min-height: 80px; min-width: 300px; font-family: monospace; }
+form button { padding: 6px 14px; background: #2e7d32; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+form button:hover { background: #256428; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; margin-top: 10px; }
+table th, table td { border: 1px solid #e0e0e0; padding: 6px 8px; text-align: left; font-size: 14px; }
+table th { background: #eef2f6; }
+table tr:hover { background: #f5f9ff; }
+th.sortable { cursor: pointer; user-select: none; }
+th.sortable:hover { background: #dde7f1; }
+
+.import-block { display: flex; gap: 8px; align-items: center; margin: 10px 0; }
+.import-block button { padding: 5px 12px; border: 1px solid #888; background: #fff; border-radius: 4px; cursor: pointer; }
+#import-result { color: #2e7d32; font-weight: 600; }
+
+.stats { background: #fff; padding: 10px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 14px; }
+.stats p { margin: 4px 0; }
+
+.late, .vis-item.late { background: #ff6b6b !important; border-color: #c0392b !important; color: #fff !important; }
+.vis-item.normal { background: #6496ff; border-color: #1f4bb3; color: #fff; }
+
+#run-status { font-weight: 600; color: #c0392b; margin-left: 8px; }
